@@ -7,12 +7,12 @@ Upstream issue: (to be filed)
 
 ## Repro
 
-CI is the reference run (an Android emulator is needed). Locally, with an emulator or device attached:
+CI is the reference run (an Android emulator is needed). Locally, with an emulator or device attached, install the `maui-android` workload first (with `sudo` on a system-wide macOS install). `run-legs.sh` needs `timeout` (`brew install coreutils` on macOS). On Apple Silicon use `rid=android-arm64`.
 
 ```sh
-dotnet workload install maui-android   # also: brew install coreutils on macOS (run-legs.sh needs timeout)
-dotnet build ScrollOffsetRepro.csproj -c Release -r android-x64 -p:EmbedAssembliesIntoApk=true &&   # android-arm64 for Apple Silicon emulators
-bash ci/run-legs.sh bin/Release/net11.0-android/android-x64/*-Signed.apk results &&
+rid=android-x64
+dotnet build ScrollOffsetRepro.csproj -c Release -r "$rid" -p:EmbedAssembliesIntoApk=true &&
+bash ci/run-legs.sh bin/Release/net11.0-android/"$rid"/*-Signed.apk results &&
 python3 ci/assert-results.py ci/expected.json results local "$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
 ```
 
