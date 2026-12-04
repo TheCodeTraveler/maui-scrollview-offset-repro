@@ -1,0 +1,9 @@
+{
+  "bug-repush":       {"result": "STALE",  "role": "bug",     "trigger": "Shell PushAsync, scroll, PopAsync, then PushAsync of the same page instance"},
+  "fix-repush":       {"result": "SYNCED", "role": "fix",     "trigger": "bug-repush plus IScrollView.VerticalOffset = 0"},
+  "bug-window-page":  {"result": "STALE",  "role": "bug",     "trigger": "Window.Page = new page, wait for the disconnect, then Window.Page = the Shell again"},
+  "fix-window-page":  {"result": "SYNCED", "role": "fix",     "trigger": "bug-window-page plus IScrollView.VerticalOffset = 0"},
+  "bug-disconnect":   {"result": "STALE",  "role": "bug",     "trigger": "ScrollView.DisconnectHandlers(), then re-add it to its page"},
+  "fix-disconnect":   {"result": "SYNCED", "role": "fix",     "trigger": "bug-disconnect plus IScrollView.VerticalOffset = 0"},
+  "control-reattach": {"result": "SYNCED", "role": "control", "trigger": "Remove and re-add the ScrollView without disconnecting: the handler is kept"}
+}
