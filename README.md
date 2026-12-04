@@ -2,7 +2,7 @@
 
 When a `ScrollView` gets a new handler and platform view, `ScrollView.ScrollX` and `ScrollY` keep the old platform view's offsets. On Android the new view sits at 0, so `ScrollY` reports a position the view is not at, and no `Scrolled` event corrects it.
 
-CI: (run link added after the first run)
+CI: [run 47292477229](https://github.com/TheCodeTraveler/maui-scrollview-offset-repro/actions/runs/47292477229)
 Upstream issue: (to be filed)
 
 ## Repro
@@ -52,4 +52,4 @@ The fix legs are a user-code workaround and nearly tautological: they only show 
 
 ## Recommended fix
 
-After a handler connects to a new platform view, publish that view's offsets to the virtual view (Android: `FromPixels(platformView.ScrollX/ScrollY)`; iOS already has `PublishScrollOffsets`), or reset them quietly in `ScrollView.OnHandlerChangedCore` through `IScrollOffsetReceiver.UpdateScrollOffsets`. Alternatively, apply the stored offsets to the new view, which would keep the position across a re-push or a new `Window.Page` (a behavior change, the team's call).
+After a handler connects to a new platform view, publish that view's offsets to the virtual view (Android: `FromPixels(platformView.HorizontalScrollOffset)` and `FromPixels(platformView.ScrollY)`, because the horizontal offset lives in the inner `MauiHorizontalScrollView`; iOS already has `PublishScrollOffsets`), or reset them quietly in `ScrollView.OnHandlerChangedCore` through `IScrollOffsetReceiver.UpdateScrollOffsets`. Alternatively, apply the stored offsets to the new view, which would keep the position across a re-push or a new `Window.Page` (a behavior change, the team's call).
