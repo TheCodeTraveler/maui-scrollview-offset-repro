@@ -16,7 +16,8 @@ public static class LegRunner
 			.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
 			.OfType<System.Reflection.AssemblyInformationalVersionAttribute>()
 			.FirstOrDefault()?.InformationalVersion;
-		Log($"versions controls={controlsVersion} api={(int)global::Android.OS.Build.VERSION.SdkInt}");
+		var apiLevel = (int)global::Android.OS.Build.VERSION.SdkInt;
+		Log($"versions controls={controlsVersion} api={apiLevel}");
 	}
 
 	public static async Task RunAsync(Leg leg, ScrollPage scrollPage, Shell shell, Window window)
