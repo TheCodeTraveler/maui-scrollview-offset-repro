@@ -3,7 +3,7 @@
 When a `ScrollView` gets a new handler and platform view, `ScrollView.ScrollX` and `ScrollY` keep the old platform view's offsets. On Android the new view sits at 0, so `ScrollY` reports a position the view is not at, and no `Scrolled` event corrects it.
 
 CI: [run 47292477229](https://github.com/TheCodeTraveler/maui-scrollview-offset-repro/actions/runs/47292477229)
-Upstream issue: (to be filed)
+Upstream issue: [dotnet/maui#41294](https://github.com/dotnet/maui/issues/41294)
 
 ## Repro
 
